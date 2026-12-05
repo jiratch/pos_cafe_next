@@ -1,58 +1,101 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+"use client";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@radix-ui/react-label";
+import { createAccount, type CreateAccountState } from "./action/server_action";
+import { useActionState, useEffect } from "react";
+import { toast, Toaster } from "sonner";
+
+const initialState: CreateAccountState = { status: "idle" };
 
 export default function Home() {
+  const [state, formAction, pending] = useActionState(
+    createAccount,
+    initialState,
+  );
+
+  useEffect(() => {
+    if (state.status == "success" && state.message) {
+      toast.success(state.message);
+    } else if (state.status === "error" && state.message) {
+      toast.error(state.message);
+    }
+  }, [state]);
+
   return (
     <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
-        </div>
+      <Card className="w-150 mt-24">
+        <CardHeader>
+          <CardTitle className="text-2xl font-bold mb-6">
+            Create an account
+          </CardTitle>
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
+          <form action={formAction}>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-row items-center gap-6">
+                <Label className="w-24 shrink-0" htmlFor="fullname">
+                  Full Name
+                </Label>
+                <Input
+                  className="flex-1 min-w-0"
+                  name="fullname"
+                  type="text"
+                  placeholder="John Doe"
+                  required
+                  // value={email}
+                  // onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="flex flex-row items-center gap-6">
+                <Label className="w-24 shrink-0" htmlFor="password">
+                  Password
+                </Label>
+                <Input
+                  className="flex-1 min-w-0"
+                  name="password"
+                  type="password"
+                  placeholder="********"
+                  required
+                  // value={email}
+                  // onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="flex flex-row items-center gap-6">
+                <Label className="w-24 shrink-0" htmlFor="email">
+                  Email
+                </Label>
+                <Input
+                  className="flex-1 min-w-0"
+                  name="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  required
+                  // value={email}
+                  // onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="flex flex-row items-center gap-6">
+                <Label className="w-24 shrink-0" htmlFor="attachment">
+                  Email
+                </Label>
+                <Input
+                  className="flex-1 min-w-0 file:bg-secondary file:text-secondary-foreground file:rounded-sm file:px-3 file:mr-3 file:cursor-pointer"
+                  name="attachment"
+                  type="file"
+                  // value={email}
+                  // onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <Button type="submit" className="w-full" disabled={pending}>
+                Create account
+              </Button>
+            </div>
+          </form>
+        </CardHeader>
+      </Card>
+      <Toaster />
     </main>
   );
 }
