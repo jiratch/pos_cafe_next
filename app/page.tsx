@@ -43,8 +43,6 @@ export default function Home() {
                   type="text"
                   placeholder="John Doe"
                   required
-                  // value={email}
-                  // onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div className="flex flex-row items-center gap-6">
@@ -57,8 +55,6 @@ export default function Home() {
                   type="password"
                   placeholder="********"
                   required
-                  // value={email}
-                  // onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div className="flex flex-row items-center gap-6">
@@ -71,8 +67,6 @@ export default function Home() {
                   type="email"
                   placeholder="m@example.com"
                   required
-                  // value={email}
-                  // onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div className="flex flex-row items-center gap-6">
@@ -83,8 +77,6 @@ export default function Home() {
                   className="flex-1 min-w-0 file:bg-secondary file:text-secondary-foreground file:rounded-sm file:px-3 file:mr-3 file:cursor-pointer"
                   name="attachment"
                   type="file"
-                  // value={email}
-                  // onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
 
