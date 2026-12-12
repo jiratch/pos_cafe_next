@@ -1,60 +1,38 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-
-type User = {
-  id: number | string;
-  fullname: string;
-  email: string;
-  attachment: string;
-};
+import { usePage } from "@/hooks/usePage";
+import { useSearch } from "@/hooks/useSearch";
+import { useUsers, User } from "@/hooks/useUsers";
+import { useEffect } from "react";
 
 export default function UserManagement() {
   const itemsPerPage = 3;
-
-  const searchValue = useRef("");
-
-  const [users, setUsers] = useState<User[]>([]);
-  const [page, setPage] = useState(1);
-  const [numberOfUsers, setNumberOfUsers] = useState<number>(1);
-
-  const fetchUsers = useCallback(async () => {
-    const supabase = createClient();
-    let query = supabase.from("Users").select("*", { count: "exact" });
-    if (searchValue) {
-      query = query.ilike("fullname", `%${searchValue}%`);
-    }
-    const from = (page - 1) * itemsPerPage;
-    const to = from + (itemsPerPage - 1);
-    const { data, error, count } = await query.range(from, to);
-    if (!data || error) return;
-    setUsers(data);
-    setNumberOfUsers(count ?? 1);
-  }, [page]);
+  const { searchRef, handleChange } = useSearch();
+  const { page, setPage, totalPages } = usePage(itemsPerPage);
+  const { users, numberOfUsers, fetchUsers } = useUsers({
+    page,
+    itemsPerPage,
+    searchRef,
+  });
 
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
 
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    searchValue.current = event.target.value;
-  };
-
-  const searchUser = () => {
+  const onSearch = () => {
     setPage(1);
     fetchUsers();
   };
 
   return (
-    <div className="animate-in flex-1 flex flex-col gap-20  px-3 w-full px-40">
+    <div className="animate-in flex-1 flex flex-col gap-20 px-3 w-full px-40">
       <div className="flex gap-2 items-center">
         <input
           className="rounded-md px-4 py-2 bg-inherit border w-full"
           type="text"
-          onChange={handleSearchChange}
+          onChange={handleChange}
         />
-        <button onClick={searchUser}>Search</button>
+        <button onClick={onSearch}>Search</button>
       </div>
       {numberOfUsers > 0 ? (
         <main className="flex-1 flex flex-col gap-6">
@@ -81,11 +59,11 @@ export default function UserManagement() {
             </tbody>
           </table>
           <div className="px-5 py-5 flex flex-col xs:flex-row items-center xs:justify-between">
-            <span className="text-xs xs:text-sm ">
-              Page {page}/{Math.ceil(numberOfUsers / itemsPerPage)}
+            <span className="text-xs xs:text-sm">
+              Page {page}/{totalPages(numberOfUsers)}
             </span>
             <div className="inline-flex mt-2 xs:mt-0">
-              {page > 1 ? (
+              {page > 1 && (
                 <button
                   onClick={() => setPage(page - 1)}
                   className="text-sm leading-none border border-solid font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1"
@@ -93,10 +71,8 @@ export default function UserManagement() {
                 >
                   Previous
                 </button>
-              ) : (
-                ""
               )}
-              {page < numberOfUsers / itemsPerPage ? (
+              {page < totalPages(numberOfUsers) && (
                 <button
                   onClick={() => setPage(page + 1)}
                   className="text-sm leading-none border border-solid font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1"
@@ -104,8 +80,6 @@ export default function UserManagement() {
                 >
                   Next
                 </button>
-              ) : (
-                ""
               )}
             </div>
           </div>
