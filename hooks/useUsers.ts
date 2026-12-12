@@ -34,6 +34,5 @@ export function useUsers({ page, itemsPerPage, searchRef }: UseUsersParams) {
     setNumberOfUsers(count ?? 1);
   }, [page, itemsPerPage, searchRef]);
 
-
   return { users, numberOfUsers, fetchUsers };
 }
