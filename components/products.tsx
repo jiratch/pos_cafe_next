@@ -1,0 +1,65 @@
+"use client";
+import Tag from "./tag";
+import ProductItem from "./product-item";
+import { useState } from "react";
+
+type Categories = {
+  name: string;
+  id: string;
+};
+
+type Product = {
+  category_id: string;
+  name: string;
+  id: string;
+  image: string;
+  price: number;
+};
+
+type Props = {
+  products: Product[];
+  categories: Categories[];
+};
+
+export default function Products({ products, categories }: Props) {
+  const [selectedCat, setSelectedCat] = useState("");
+
+  return (
+    <>
+      <div className="flex flex-col">
+        <div className="flex flex-row gap-2 pl-6 pt-6">
+          {[{ id: "", name: "ทั้งหมด" }, ...categories].map((cat, index) => (
+            <button onClick={() => setSelectedCat(cat.id)} key={index}>
+              <Tag
+                key={index}
+                label={cat.name}
+                fontSize={16}
+                color={selectedCat === cat.id ? "#6B4E0E" : "#F6D77A"}
+                textColor={selectedCat === cat.id ? "#F6D77A" : "#6B4E0E"}
+              />
+            </button>
+          ))}
+        </div>
+        {categories
+          .filter((cat) => selectedCat === "" || cat.id === selectedCat)
+          .map((cat) => (
+            <div key={cat.id} className="flex flex-col gap-2 px-6 mt-6">
+              {cat.name}
+              <div className="flex flex-row gap-4 flex-wrap">
+                {products
+                  .filter((product) => product.category_id === cat.id)
+                  .map((product) => (
+                    <ProductItem
+                      key={product.id}
+                      img={product.image}
+                      name={product.name}
+                      price={product.price}
+                    />
+                  ))}
+              </div>
+            </div>
+          ))}
+      </div>
+    </>
+  );
+}

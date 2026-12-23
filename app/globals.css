@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 50 33% 97%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;
@@ -31,7 +31,7 @@
     --radius: 0.5rem;
   }
   .dark {
-    --background: 0 0% 3.9%;
+    --background: 20 7% 15%;
     --foreground: 0 0% 98%;
     --card: 0 0% 3.9%;
     --card-foreground: 0 0% 98%;
@@ -65,4 +65,62 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+/* วางส่วนนี้ไว้ใน globals.css (หรือไฟล์ CSS ที่ layout.tsx import) */
+
+/* พื้นฐานสุด (สีชั้นล่างสุด ที่เห็นหลังคลื่นลูกที่ 2) */
+.wave-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #ead9bb; /* สีชั้นล่างสุด (ชั้นที่ 3) */
+  overflow: hidden;
+}
+
+/* ===== ชั้นกลาง (คลื่นลูกที่ 2) ===== */
+.wave-bg__mid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50vh; /* ตำแหน่งแนวคลื่นลูกที่ 2 */
+  background: #f4efe3; /* สีชั้นกลาง (ชั้นที่ 2) */
+}
+
+.wave-bg__mid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-70px + 1px); /* = -(ความสูงคลื่นลูกที่ 2) */
+  height: 70px; /* ความสูงคลื่นลูกที่ 2 */
+  background: #f4efe3; /* สีเดียวกับ .wave-bg__mid */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H360V70C300 70 240 0 180 0C120 0 60 70 0 70Z'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 360px 100%; /* ความกว้างคลื่นลูกที่ 2 */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H360V70C300 70 240 0 180 0C120 0 60 70 0 70Z'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 360px 100%;
+}
+
+/* ===== ชั้นบน (คลื่นลูกที่ 1) ===== */
+.wave-bg__top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20vh; /* ตำแหน่งแนวคลื่นลูกที่ 1: ครึ่งจอ */
+  background: #faf9f3; /* สีชั้นบน (ชั้นที่ 1) */
+}
+
+.wave-bg__top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-70px + 1px); /* = -(ความสูงคลื่นลูกที่ 1) */
+  height: 70px; /* ความสูงคลื่นลูกที่ 1 */
+  background: #faf9f3; /* สีเดียวกับ .wave-bg__top */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H360V70C300 70 240 0 180 0C120 0 60 70 0 70Z'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 360px 100%; /* ความกว้างคลื่นลูกที่ 1 */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H360V70C300 70 240 0 180 0C120 0 60 70 0 70Z'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 360px 100%;
 }

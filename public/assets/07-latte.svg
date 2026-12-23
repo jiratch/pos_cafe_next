@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="ลาเต้">
+<ellipse cx="100" cy="178" rx="52" ry="6" fill="#3b2314" fill-opacity=".14"/>
+<ellipse cx="100" cy="172" rx="66" ry="9" fill="#e8dcc0"/>
+<path d="M142 84 Q172 84 168 112 Q164 138 136 136" fill="none" stroke="#f6efde" stroke-width="10" stroke-linecap="round"/>
+<path d="M48 76 L146 76 L140 138 Q136 168 100 168 Q64 168 56 138 Z" fill="#f6efde"/><path d="M52 112 L142 112 L140 138 Q136 168 100 168 Q64 168 56 138 Z" fill="#e0cfae" fill-opacity=".45"/>
+<ellipse cx="97" cy="76" rx="49" ry="12" fill="#e0cfae"/><ellipse cx="97" cy="77" rx="43" ry="9.5" fill="#b98457"/><path d="M97 71 C87 63 82 71 97 83 C112 71 107 63 97 71Z" fill="#fbf1e2"/>
+<g fill="none" stroke="#c9a77a" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M82 58q-6-9 0-17q6-8 0-16"/><path d="M104 58q-6-9 0-17q6-8 0-16"/></g>
+</svg>

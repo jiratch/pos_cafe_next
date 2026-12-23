@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Noto_Sans_Thai } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import WaveBg from "@/components/wave-bg";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -13,10 +15,10 @@ export const metadata: Metadata = {
   description: "The fastest way to build apps with Next.js and Supabase",
 };
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const notoSans = Noto_Sans_Thai({
+  variable: "--font-noto-sans",
   display: "swap",
-  subsets: ["latin"],
+  subsets: ["thai"],
 });
 
 export default function RootLayout({
@@ -26,14 +28,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.className} antialiased`}>
+      <body className={`${notoSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
           disableTransitionOnChange
         >
-          {children}
+          <WaveBg />
+          <AppRouterCacheProvider>{children}</AppRouterCacheProvider>
         </ThemeProvider>
       </body>
     </html>

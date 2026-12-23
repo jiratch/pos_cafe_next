@@ -47,8 +47,10 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
+  const isStripeWebhook = request.nextUrl.pathname === "/api/stripe-webhooks";
+
   if (
-    request.nextUrl.pathname !== "/" &&
+    !isStripeWebhook &&
     !user &&
     !request.nextUrl.pathname.startsWith("/login") &&
     !request.nextUrl.pathname.startsWith("/auth")

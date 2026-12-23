@@ -15,27 +15,36 @@ export async function createAccount(
   const password = formData.get("password");
   const email = formData.get("email");
   const file = formData.get("attachment") as File;
+  let attachment;
 
   console.log(fullname, password, email, file);
-  const attachment = file.name;
 
-  console.log(`file name ==== ${attachment}`);
   const supabase = await createClient();
 
-  const { error: uploadError } = await supabase.storage
-    .from("attachments")
-    .upload(attachment, file);
-  if (uploadError) {
-    console.error(`[upload][error]== ${uploadError.message}`);
-    return { status: "error", message: "Uploaded Fail" };
+  if (file && file.size > 0) {
+    attachment = file.name;
+    console.log(`file name ==== ${attachment}`);
+
+    const { error: uploadError } = await supabase.storage
+      .from("attachments")
+      .upload(attachment, file);
+
+    if (uploadError) {
+      console.error(`[upload][error]== ${uploadError.message}`);
+      return { status: "error", message: "Uploaded Fail" };
+    }
   }
 
-  const { error } = await supabase.from("Users").insert([
+  const resultUrl = attachment
+    ? supabase.storage.from("attachments").getPublicUrl(attachment)
+    : null;
+
+  const { error } = await supabase.from("users").insert([
     {
       fullname,
       password,
       email,
-      attachment,
+      attachment: attachment ? resultUrl?.data.publicUrl : null,
     },
   ]);
 
