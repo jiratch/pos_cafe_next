@@ -25,7 +25,7 @@ export default function UserManagement() {
   };
 
   return (
-    <div className="animate-in flex-1 flex flex-col gap-20 px-3 w-full px-40">
+    <div className="animate-in flex-1 flex flex-col gap-20 w-full px-40">
       <div className="flex gap-2 items-center">
         <input
           className="rounded-md px-4 py-2 bg-inherit border w-full"

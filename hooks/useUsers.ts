@@ -22,7 +22,7 @@ export function useUsers({ page, itemsPerPage, searchRef }: UseUsersParams) {
 
   const fetchUsers = useCallback(async () => {
     const supabase = createClient();
-    let query = supabase.from("Users").select("*", { count: "exact" });
+    let query = supabase.from("users").select("*", { count: "exact" });
     if (searchRef.current) {
       query = query.ilike("fullname", `%${searchRef.current}%`);
     }

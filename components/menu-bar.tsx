@@ -1,0 +1,30 @@
+import React from "react";
+import Tag from "./tag";
+import { InputBase } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
+
+export default function menuBar() {
+  return (
+    <>
+      <div className="sticky top-0 w-full bg-[#4F7A35] h-16 flex flex-row items-center justify-between px-8">
+        <div className="flex flex-row items-center gap-4">
+          <div className="font-semibold text-white/80">Matsuri Café</div>
+          <Tag label="สาขาเมืองทองธานี" color="#FDF1CC" textColor="#6F4A32" />
+        </div>
+        <div className="flex flex-row items-center gap-4">
+          <div className="flex flex-row items-center gap-2 rounded-full bg-white/10 px-4 py-1.5">
+            <SearchIcon className="text-white/60" fontSize="small" />
+            <InputBase
+              placeholder="ค้นหา..."
+              className="text-white text-sm w-80"
+              sx={{ color: "white", "& input::placeholder": { color: "rgba(255,255,255,0.6)" } }}
+            />
+          </div>
+          <button className="font-semibold text-white/80 hover:text-white transition-colors cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}

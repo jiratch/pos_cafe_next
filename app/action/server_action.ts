@@ -39,7 +39,7 @@ export async function createAccount(
     ? supabase.storage.from("attachments").getPublicUrl(attachment)
     : null;
 
-  const { error } = await supabase.from("Users").insert([
+  const { error } = await supabase.from("users").insert([
     {
       fullname,
       password,
