@@ -2,5 +2,8 @@
   "files.exclude": {
     "**/.next": true
   },
-  "files.saveConflictResolution": "overwriteFileOnDisk"
+  "files.saveConflictResolution": "overwriteFileOnDisk",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "cSpell.enabled": false
 }
