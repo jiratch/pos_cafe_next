@@ -16,14 +16,40 @@ type Product = {
   id: string;
   image: string;
   price: number;
+  disabled_type: string[];
+};
+
+type Options = {
+  sizes?: Size[];
+  sweetness?: Sweetness[];
+  types?: Types[];
+};
+
+type Size = {
+  code: string;
+  label: string;
+  extraPrice: number;
+};
+
+type Sweetness = {
+  code: string;
+  label: string;
+  extraPrice: number;
+};
+
+type Types = {
+  code: string;
+  label: string;
+  extraPrice: number;
 };
 
 type Props = {
   products: Product[];
   categories: Categories[];
+  options?: Options;
 };
 
-export default function Products({ products, categories }: Props) {
+export default function Products({ products, categories, options }: Props) {
   const [selectedCat, setSelectedCat] = useState("");
   const { open, close } = useModal();
 
@@ -51,29 +77,38 @@ export default function Products({ products, categories }: Props) {
               <div className="flex flex-row gap-4 flex-wrap">
                 {products
                   .filter((product) => product.category_id === cat.id)
-                  .map((product, index) => (
-                    <button
-                      key={index}
-                      onClick={() =>
-                        open(
-                          <OptionModal
-                            name={""}
-                            size={[""]}
-                            sweetness={[""]}
-                            type={[""]}
-                            onClose={close}
-                          />,
-                        )
-                      }
-                    >
-                      <ProductItem
-                        key={product.id}
-                        img={product.image}
-                        name={product.name}
-                        price={product.price}
-                      />
-                    </button>
-                  ))}
+                  .map((product, index) => {
+                    const filteredType = options?.types?.filter(
+                      (type) =>
+                        !(product.disabled_type ?? []).includes(type.code),
+                    );
+                    const filteredOptions = { ...options, types: filteredType };
+
+                    return (
+                      <button
+                        key={index}
+                        onClick={() =>
+                          open(
+                            <OptionModal
+                              key={product.id}
+                              id={product.id}
+                              name={product.name}
+                              price={product.price}
+                              options={filteredOptions}
+                              onClose={close}
+                            />,
+                          )
+                        }
+                      >
+                        <ProductItem
+                          key={product.id}
+                          img={product.image}
+                          name={product.name}
+                          price={product.price}
+                        />
+                      </button>
+                    );
+                  })}
               </div>
             </div>
           ))}

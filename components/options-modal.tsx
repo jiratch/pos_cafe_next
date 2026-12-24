@@ -1,18 +1,133 @@
+"use client";
+import { useOrderStore } from "@/app/store/orders-store";
+import { useState } from "react";
+
 type Props = {
+  id: string;
   name: string;
-  size: string[];
-  sweetness: string[];
-  type: string[];
+  price: number;
+  options?: Options;
+};
+
+type Options = {
+  sizes?: Size[];
+  sweetness?: Sweetness[];
+  types?: Types[];
+};
+
+type Size = {
+  code: string;
+  label: string;
+  extraPrice: number;
+};
+
+type Sweetness = {
+  code: string;
+  label: string;
+  extraPrice: number;
+};
+
+type Types = {
+  code: string;
+  label: string;
+  extraPrice: number;
 };
 
 export default function OptionModal({
-  onClose,
   ...props
 }: Props & { onClose: () => void }) {
-  const { name, size, sweetness, type } = props;
+  const { id, name, price, options } = props;
+  const [selectedSize, setSize] = useState(options?.sizes?.[0]);
+  const [selectedSweetness, setSweetness] = useState(options?.sweetness?.[0]);
+  const [selectedType, setType] = useState(options?.types?.[0]);
+
+  console.log("options ===> ", options);
+
+  const { addProduct } = useOrderStore();
   return (
     <>
-      <button onClick={onClose}>ยกเลิก</button>
+      <div className="flex flex-col gap-4">
+        <div>
+          <h3 className="text-lg font-bold">{name}</h3>
+          <p className="text-xl font-bold">฿{price.toFixed(2)}</p>
+        </div>
+        <div>
+          <h4 className="font-semibold">Size</h4>
+          <div className="flex flex-wrap gap-2">
+            {options?.sizes?.map((size) => (
+              <button
+                key={size.code}
+                className={`px-4 py-2 rounded ${
+                  selectedSize === size
+                    ? "bg-blue-500 text-white"
+                    : "bg-gray-200 text-black"
+                }`}
+                onClick={() => setSize(size)}
+              >
+                {size.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h4 className="font-semibold">Sweetness</h4>
+          <div className="flex flex-wrap gap-2">
+            {options?.sweetness?.map((sweetness) => (
+              <button
+                key={sweetness.code}
+                className={`px-4 py-2 rounded ${
+                  selectedSweetness === sweetness
+                    ? "bg-green-500 text-white"
+                    : "bg-gray-200 text-black"
+                }`}
+                onClick={() => setSweetness(sweetness)}
+              >
+                {sweetness.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h4 className="font-semibold">Type</h4>
+          <div className="flex flex-wrap gap-2">
+            {options?.types?.map((type) => (
+              <button
+                key={type.code}
+                className={`px-4 py-2 rounded ${
+                  selectedType === type
+                    ? "bg-purple-500 text-white"
+                    : "bg-gray-200 text-black"
+                }`}
+                onClick={() => setType(type)}
+              >
+                {type.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex justify-end">
+          <button
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+            onClick={() => {
+              addProduct({
+                id,
+                name,
+                price,
+                qty: 1,
+                options: {
+                  size: selectedSize?.label ?? "",
+                  sweetness: selectedSweetness?.label ?? "",
+                  type: selectedType?.label ?? "",
+                },
+              });
+
+              props.onClose();
+            }}
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
     </>
   );
 }
