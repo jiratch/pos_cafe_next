@@ -6,7 +6,7 @@ type Props = {
   id: string;
   name: string;
   price: number;
-  options?: Options;
+  options: Options | null;
 };
 
 type Options = {
@@ -40,8 +40,6 @@ export default function OptionModal({
   const [selectedSize, setSize] = useState(options?.sizes?.[0]);
   const [selectedSweetness, setSweetness] = useState(options?.sweetness?.[0]);
   const [selectedType, setType] = useState(options?.types?.[0]);
-
-  console.log("options ===> ", options);
 
   const { addProduct } = useOrderStore();
   return (

@@ -4,6 +4,7 @@ import ProductItem from "./product-item";
 import { useState } from "react";
 import { useModal } from "@/app/store/useModal";
 import OptionModal from "./options-modal";
+import { useOrderStore } from "@/app/store/orders-store";
 
 type Categories = {
   name: string;
@@ -11,6 +12,7 @@ type Categories = {
 };
 
 type Product = {
+  option_id?: string;
   category_id: string;
   name: string;
   id: string;
@@ -52,6 +54,32 @@ type Props = {
 export default function Products({ products, categories, options }: Props) {
   const [selectedCat, setSelectedCat] = useState("");
   const { open, close } = useModal();
+  const { addProduct } = useOrderStore();
+
+  const openOptionModal = (
+    product: Product,
+    filteredOptions: Options | null,
+  ) => {
+    open(
+      <OptionModal
+        key={product.id}
+        id={product.id}
+        name={product.name}
+        price={product.price}
+        options={filteredOptions}
+        onClose={close}
+      />,
+    );
+  };
+
+  const addProductToOrder = (product: Product) => {
+    addProduct({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      qty: 1,
+    });
+  };
 
   return (
     <>
@@ -77,27 +105,23 @@ export default function Products({ products, categories, options }: Props) {
               <div className="flex flex-row gap-4 flex-wrap">
                 {products
                   .filter((product) => product.category_id === cat.id)
-                  .map((product, index) => {
+                  .map((product) => {
                     const filteredType = options?.types?.filter(
                       (type) =>
                         !(product.disabled_type ?? []).includes(type.code),
                     );
-                    const filteredOptions = { ...options, types: filteredType };
+                    const filteredOptions =
+                      product.option_id == "1"
+                        ? { ...options, types: filteredType }
+                        : null;
 
                     return (
                       <button
-                        key={index}
-                        onClick={() =>
-                          open(
-                            <OptionModal
-                              key={product.id}
-                              id={product.id}
-                              name={product.name}
-                              price={product.price}
-                              options={filteredOptions}
-                              onClose={close}
-                            />,
-                          )
+                        key={product.id}
+                        onClick={
+                          filteredOptions != null
+                            ? () => openOptionModal(product, filteredOptions)
+                            : () => addProductToOrder(product)
                         }
                       >
                         <ProductItem

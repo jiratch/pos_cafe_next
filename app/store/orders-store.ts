@@ -12,7 +12,7 @@ type Product = {
   name: string;
   price: number;
   qty: number;
-  options: Options | null;
+  options?: Options | null;
 };
 
 type Options = {
