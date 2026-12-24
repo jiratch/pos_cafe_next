@@ -2,6 +2,8 @@
 import Tag from "./tag";
 import ProductItem from "./product-item";
 import { useState } from "react";
+import { useModal } from "@/app/store/useModal";
+import OptionModal from "./options-modal";
 
 type Categories = {
   name: string;
@@ -23,6 +25,7 @@ type Props = {
 
 export default function Products({ products, categories }: Props) {
   const [selectedCat, setSelectedCat] = useState("");
+  const { open, close } = useModal();
 
   return (
     <>
@@ -48,13 +51,28 @@ export default function Products({ products, categories }: Props) {
               <div className="flex flex-row gap-4 flex-wrap">
                 {products
                   .filter((product) => product.category_id === cat.id)
-                  .map((product) => (
-                    <ProductItem
-                      key={product.id}
-                      img={product.image}
-                      name={product.name}
-                      price={product.price}
-                    />
+                  .map((product, index) => (
+                    <button
+                      key={index}
+                      onClick={() =>
+                        open(
+                          <OptionModal
+                            name={""}
+                            size={[""]}
+                            sweetness={[""]}
+                            type={[""]}
+                            onClose={close}
+                          />,
+                        )
+                      }
+                    >
+                      <ProductItem
+                        key={product.id}
+                        img={product.image}
+                        name={product.name}
+                        price={product.price}
+                      />
+                    </button>
                   ))}
               </div>
             </div>

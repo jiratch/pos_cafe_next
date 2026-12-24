@@ -12,12 +12,11 @@ import {
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import InputBox from "./input-box";
 import Tag from "./tag";
 import { toast, Toaster } from "sonner";
 import Image from "next/image";
 import InputBase from "@mui/material/InputBase";
-import { KeyIcon, KeyRoundIcon, LockIcon, LogInIcon, MailIcon } from "lucide-react";
+import { KeyRoundIcon, MailIcon } from "lucide-react";
 
 export function LoginForm({
   className,
@@ -67,7 +66,7 @@ export function LoginForm({
       {...props}
     >
       <Card className="w-[920px] h-[680px] rounded-xl flex flex-row overflow-hidden border-0 shadow-2xl">
-        <div className="w-1/2 bg-gradient-to-br from-black/35 via-black/10 via-60% to-transparent bg-[#4F7A35] pt-16">
+        <div className="w-1/2 bg-gradient-to-br from-black/35 via-black/30 via-40% to-transparent bg-[#4F7A35] pt-16">
           <CardHeader className="p-0">
             <CardTitle className="pl-14 text-[44px] font-bold text-white">
               Matsuri Café
@@ -92,7 +91,7 @@ export function LoginForm({
             วันศุกร์ที่ 19 ธันวาคม 2569
           </div>
         </div>
-        <div className="w-1/2 bg-gradient-to-tl from-black/20 via-black/5 via-40% to-transparent bg-white">
+        <div className="w-1/2 bg-gradient-to-tl from-black/20 via-black/5 via-50% to-transparent bg-white">
           <div className="flex flex-col mx-8">
             <div className="text-[#6F4A32] text-2xl mt-8 mb-4">เข้าสู่ระบบ</div>
             <Tag label="สาขาเมืองทองธานี" color="#FDF1CC" textColor="#6F4A32" />

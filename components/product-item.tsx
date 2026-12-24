@@ -9,7 +9,7 @@ interface ProductProps {
 export default function ProductItem({ ...props }: ProductProps) {
   const { img, name, price } = props;
   return (
-    <div className="flex flex-col p-4 w-48 h-40 bg-white border rounded-2xl shadow-lg">
+    <div className="flex flex-col items-start p-2 w-48 h-40 bg-white border rounded-2xl shadow-lg">
       <Image
         width={70}
         height={70}
@@ -17,8 +17,9 @@ export default function ProductItem({ ...props }: ProductProps) {
         src={img}
         alt={""}
       />
-      <div className="text-black"> {name}</div>
-      <div className="text-black"> {price} บาท</div>
+      <div className="text-black pl-3">{name}</div>
+      <div className="text-black pl-3">{price} บาท</div>
     </div>
   );
 }
+

@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import WaveBg from "@/components/wave-bg";
+import { GlobalModal } from "@/components/global-modal";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -35,7 +36,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <WaveBg />
-          <AppRouterCacheProvider>{children}</AppRouterCacheProvider>
+          <AppRouterCacheProvider>
+            {children}
+            <GlobalModal />
+          </AppRouterCacheProvider>
         </ThemeProvider>
       </body>
     </html>
