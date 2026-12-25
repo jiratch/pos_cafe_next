@@ -47,18 +47,18 @@ export default function OptionModal({
       <div className="flex flex-col gap-4">
         <div>
           <h3 className="text-lg font-bold">{name}</h3>
-          <p className="text-xl font-bold">฿{price.toFixed(2)}</p>
+          <p className="text-xl">฿{price.toFixed(2)}</p>
         </div>
         <div>
-          <h4 className="font-semibold">Size</h4>
+          <h4 className="font-semibold">ขนาด</h4>
           <div className="flex flex-wrap gap-2">
             {options?.sizes?.map((size) => (
               <button
                 key={size.code}
-                className={`px-4 py-2 rounded ${
+                className={`px-4 py-2 rounded-xl ${
                   selectedSize === size
-                    ? "bg-blue-500 text-white"
-                    : "bg-gray-200 text-black"
+                    ? "bg-[#6B4E0E] text-white"
+                    : "bg-[#F6D77A] text-black"
                 }`}
                 onClick={() => setSize(size)}
               >
@@ -73,10 +73,10 @@ export default function OptionModal({
             {options?.sweetness?.map((sweetness) => (
               <button
                 key={sweetness.code}
-                className={`px-4 py-2 rounded ${
+                className={`px-4 py-2 rounded-xl ${
                   selectedSweetness === sweetness
-                    ? "bg-green-500 text-white"
-                    : "bg-gray-200 text-black"
+                    ? "bg-[#6B4E0E] text-white"
+                    : "bg-[#F6D77A] text-black"
                 }`}
                 onClick={() => setSweetness(sweetness)}
               >
@@ -91,10 +91,10 @@ export default function OptionModal({
             {options?.types?.map((type) => (
               <button
                 key={type.code}
-                className={`px-4 py-2 rounded ${
+                className={`px-4 py-2 rounded-xl ${
                   selectedType === type
-                    ? "bg-purple-500 text-white"
-                    : "bg-gray-200 text-black"
+                    ? "bg-[#6B4E0E] text-white"
+                    : "bg-[#F6D77A] text-black"
                 }`}
                 onClick={() => setType(type)}
               >
@@ -103,7 +103,15 @@ export default function OptionModal({
             ))}
           </div>
         </div>
-        <div className="flex justify-end">
+        <div className="flex justify-between items-center mt-2">
+          <button
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+            onClick={() => {
+              props.onClose();
+            }}
+          >
+            ยกเลิก
+          </button>
           <button
             className="bg-blue-500 text-white px-4 py-2 rounded"
             onClick={() => {
@@ -122,7 +130,7 @@ export default function OptionModal({
               props.onClose();
             }}
           >
-            Add to Cart
+            เพิ่มลงในออเดอร์
           </button>
         </div>
       </div>

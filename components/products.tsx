@@ -1,24 +1,16 @@
 "use client";
 import Tag from "./tag";
 import ProductItem from "./product-item";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useModal } from "@/app/store/useModal";
 import OptionModal from "./options-modal";
 import { useOrderStore } from "@/app/store/orders-store";
+import { Product } from "@/types/product-type";
+import { useProductStore } from "@/app/store/products-store";
 
 type Categories = {
   name: string;
   id: string;
-};
-
-type Product = {
-  option_id?: string;
-  category_id: string;
-  name: string;
-  id: string;
-  image: string;
-  price: number;
-  disabled_type: string[];
 };
 
 type Options = {
@@ -55,6 +47,15 @@ export default function Products({ products, categories, options }: Props) {
   const [selectedCat, setSelectedCat] = useState("");
   const { open, close } = useModal();
   const { addProduct } = useOrderStore();
+  const { setProducts, productStore } = useProductStore();
+
+  useEffect(() => {
+    setProducts(products);
+  }, [products, setProducts]);
+
+  useEffect(() => {
+    setSelectedCat("");
+  }, [productStore]);
 
   const openOptionModal = (
     product: Product,
@@ -81,29 +82,42 @@ export default function Products({ products, categories, options }: Props) {
     });
   };
 
+  const items = categories
+    .filter((cat) => selectedCat === "" || cat.id === selectedCat)
+    .filter((cat) => productStore.some((p) => p.category_id === cat.id));
+
   return (
     <>
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-row gap-2 pl-6 pt-6">
-          {[{ id: "", name: "ทั้งหมด" }, ...categories].map((cat, index) => (
-            <button onClick={() => setSelectedCat(cat.id)} key={index}>
-              <Tag
-                key={index}
-                label={cat.name}
-                fontSize={16}
-                color={selectedCat === cat.id ? "#6B4E0E" : "#F6D77A"}
-                textColor={selectedCat === cat.id ? "#F6D77A" : "#6B4E0E"}
-              />
-            </button>
-          ))}
+          {[{ id: "", name: "ทั้งหมด" }, ...categories].map((cat, index) => {
+            return (
+              productStore.some(
+                (p) => p.category_id === cat.id || cat.id === "",
+              ) && (
+                <button onClick={() => setSelectedCat(cat.id)} key={index}>
+                  <Tag
+                    key={index}
+                    label={cat.name}
+                    fontSize={16}
+                    color={selectedCat === cat.id ? "#6B4E0E" : "#F6D77A"}
+                    textColor={selectedCat === cat.id ? "#F6D77A" : "#6B4E0E"}
+                  />
+                </button>
+              )
+            );
+          })}
         </div>
-        {categories
-          .filter((cat) => selectedCat === "" || cat.id === selectedCat)
-          .map((cat) => (
-            <div key={cat.id} className="flex flex-col gap-2 px-6 mt-6">
-              {cat.name}
+        {items.length == 0 ? (
+          <p className="text-center text-gray-500">ไม่พบรายการสินค้า</p>
+        ) : (
+          items.map((cat) => (
+            <div key={cat.id} className="flex flex-col gap-2 px-6">
+              {productStore.some((p) => p.category_id === cat.id) && (
+                <p>{cat.name}</p>
+              )}
               <div className="flex flex-row gap-4 flex-wrap">
-                {products
+                {productStore
                   .filter((product) => product.category_id === cat.id)
                   .map((product) => {
                     const filteredType = options?.types?.filter(
@@ -135,7 +149,8 @@ export default function Products({ products, categories, options }: Props) {
                   })}
               </div>
             </div>
-          ))}
+          ))
+        )}
       </div>
     </>
   );
