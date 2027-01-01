@@ -11,7 +11,7 @@ export function GlobalModal() {
       onClick={close}
     >
       <div
-        className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-sm rounded-2xl bg-white px-6 pt-4 pb-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {content}

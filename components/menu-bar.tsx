@@ -5,9 +5,19 @@ import SearchIcon from "@mui/icons-material/Search";
 import { useProductStore } from "@/app/store/products-store";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 export default function MenuBar() {
   const { onSearch } = useProductStore();
   const [searchTerm, setSearchTerm] = useState("");
+
+  const router = useRouter();
+
+  const logout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push("/auth/login");
+  };
 
   return (
     <>
@@ -44,7 +54,10 @@ export default function MenuBar() {
               )}
             </button>
           </div>
-          <button className="font-semibold text-white/80 hover:text-white transition-colors cursor-pointer">
+          <button
+            onClick={logout}
+            className="font-semibold text-white/80 hover:text-white transition-colors cursor-pointer"
+          >
             Logout
           </button>
         </div>

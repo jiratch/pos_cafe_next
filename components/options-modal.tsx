@@ -36,7 +36,7 @@ type Types = {
 export default function OptionModal({
   ...props
 }: Props & { onClose: () => void }) {
-  const { id, name, price, options } = props;
+  const { name, price, options } = props;
   const [selectedSize, setSize] = useState(options?.sizes?.[0]);
   const [selectedSweetness, setSweetness] = useState(options?.sweetness?.[0]);
   const [selectedType, setType] = useState(options?.types?.[0]);
@@ -44,18 +44,18 @@ export default function OptionModal({
   const { addProduct } = useOrderStore();
   return (
     <>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
         <div>
-          <h3 className="text-lg font-bold">{name}</h3>
-          <p className="text-xl">฿{price.toFixed(2)}</p>
+          <h3 className="text-lg font-semibold">{name}</h3>
+          <div className="text-[16px]">{price} บาท</div>
         </div>
         <div>
-          <h4 className="font-semibold">ขนาด</h4>
+          <div className="text-sm font-semibold">ขนาด</div>
           <div className="flex flex-wrap gap-2">
             {options?.sizes?.map((size) => (
               <button
                 key={size.code}
-                className={`px-4 py-2 rounded-xl ${
+                className={`text-sm px-4 py-2 rounded-xl ${
                   selectedSize === size
                     ? "bg-[#6B4E0E] text-white"
                     : "bg-[#F6D77A] text-black"
@@ -68,12 +68,12 @@ export default function OptionModal({
           </div>
         </div>
         <div>
-          <h4 className="font-semibold">Sweetness</h4>
+          <div className="text-sm font-semibold">ความหวาน</div>
           <div className="flex flex-wrap gap-2">
             {options?.sweetness?.map((sweetness) => (
               <button
                 key={sweetness.code}
-                className={`px-4 py-2 rounded-xl ${
+                className={`text-sm px-4 py-2 rounded-xl ${
                   selectedSweetness === sweetness
                     ? "bg-[#6B4E0E] text-white"
                     : "bg-[#F6D77A] text-black"
@@ -86,12 +86,12 @@ export default function OptionModal({
           </div>
         </div>
         <div>
-          <h4 className="font-semibold">Type</h4>
+          <div className="text-sm font-semibold">ประเภท</div>
           <div className="flex flex-wrap gap-2">
             {options?.types?.map((type) => (
               <button
                 key={type.code}
-                className={`px-4 py-2 rounded-xl ${
+                className={`text-sm px-4 py-2 rounded-xl ${
                   selectedType === type
                     ? "bg-[#6B4E0E] text-white"
                     : "bg-[#F6D77A] text-black"
@@ -103,9 +103,9 @@ export default function OptionModal({
             ))}
           </div>
         </div>
-        <div className="flex justify-between items-center mt-2">
+        <div className="flex flex-row gap-2 items-center mt-2">
           <button
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="font-semibold flex-[1] bg-[#9CC87A] text-white px-4 py-2 rounded-xl"
             onClick={() => {
               props.onClose();
             }}
@@ -113,10 +113,11 @@ export default function OptionModal({
             ยกเลิก
           </button>
           <button
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="font-semibold flex-[3] bg-[#2C4520] text-white px-4 py-2 rounded-xl"
             onClick={() => {
+              const _id = crypto.randomUUID();
               addProduct({
-                id,
+                id: _id,
                 name,
                 price,
                 qty: 1,
@@ -130,7 +131,7 @@ export default function OptionModal({
               props.onClose();
             }}
           >
-            เพิ่มลงในออเดอร์
+            เพิ่มออเดอร์
           </button>
         </div>
       </div>

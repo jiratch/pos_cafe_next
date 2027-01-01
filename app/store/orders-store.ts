@@ -5,6 +5,9 @@ interface OrderStore {
   products: Product[];
   totalPrice: number;
   addProduct: (product: Product) => void;
+  increaseProductQty: (productId: string) => void;
+  decreaseProductQty: (productId: string) => void;
+  clearProducts: () => void;
 }
 
 type Product = {
@@ -31,6 +34,10 @@ function isSameProduct(a: Product, b: Product) {
   );
 }
 
+function calculateTotalPrice(products: Product[]): number {
+  return products.reduce((total, product) => total + product.price, 0);
+}
+
 export const useOrderStore = create<OrderStore>((set) => ({
   products: [],
   totalPrice: 0,
@@ -55,5 +62,47 @@ export const useOrderStore = create<OrderStore>((set) => ({
       );
 
       return { products: newProducts, totalPrice };
+    }),
+
+  increaseProductQty: (productId) =>
+    set((state) => {
+      const products = state.products.map((product) => {
+        if (product.id === productId) {
+          return {
+            ...product,
+            qty: product.qty + 1,
+            price: product.price + product.price / product.qty,
+          };
+        }
+        return product;
+      });
+      const totalPrice = calculateTotalPrice(products);
+      return { products, totalPrice };
+    }),
+
+  decreaseProductQty: (productId) =>
+    set((state) => {
+      const products = state.products
+        .map((product) => {
+          if (product.id === productId) {
+            const newQty = product.qty - 1;
+            if (newQty <= 0) return null;
+            return {
+              ...product,
+              qty: newQty,
+              price: product.price - product.price / product.qty,
+            };
+          }
+          return product;
+        })
+        .filter((product): product is Product => product !== null);
+      const totalPrice = calculateTotalPrice(products);
+      return { products, totalPrice };
+    }),
+
+  clearProducts: () =>
+    set({
+      products: [],
+      totalPrice: 0,
     }),
 }));
