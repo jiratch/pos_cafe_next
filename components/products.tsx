@@ -5,61 +5,38 @@ import { useEffect, useState } from "react";
 import { useModal } from "@/app/store/useModal";
 import OptionModal from "./options-modal";
 import { useOrderStore } from "@/app/store/orders-store";
-import { Product } from "@/types/product-type";
+import {
+  CafeOption,
+  Category,
+  Product,
+  ProductOptions,
+} from "@/types/product-type";
 import { useProductStore } from "@/app/store/products-store";
-
-type Categories = {
-  name: string;
-  id: string;
-};
-
-type Options = {
-  sizes?: Size[];
-  sweetness?: Sweetness[];
-  types?: Types[];
-};
-
-type Size = {
-  code: string;
-  label: string;
-  extraPrice: number;
-};
-
-type Sweetness = {
-  code: string;
-  label: string;
-  extraPrice: number;
-};
-
-type Types = {
-  code: string;
-  label: string;
-  extraPrice: number;
-};
 
 type Props = {
   products: Product[];
-  categories: Categories[];
-  options?: Options;
+  categories: Category[];
+  options: CafeOption[];
 };
 
 export default function Products({ products, categories, options }: Props) {
-  const [selectedCat, setSelectedCat] = useState("");
+  const [selectedCat, setSelectedCat] = useState<number | null>(null);
+  const [storeInitialized, setStoreInitialized] = useState(false);
   const { open, close } = useModal();
   const { addProduct } = useOrderStore();
-  const { setProducts, productStore } = useProductStore();
+  const setProducts = useProductStore((state) => state.setProducts);
+  const productStore = useProductStore((state) => state.productStore);
 
   useEffect(() => {
     setProducts(products);
+    setStoreInitialized(true);
   }, [products, setProducts]);
 
-  useEffect(() => {
-    setSelectedCat("");
-  }, [productStore]);
+  const visibleProducts = storeInitialized ? productStore : products;
 
   const openOptionModal = (
     product: Product,
-    filteredOptions: Options | null,
+    filteredOptions: ProductOptions | null,
   ) => {
     open(
       <OptionModal
@@ -75,7 +52,7 @@ export default function Products({ products, categories, options }: Props) {
 
   const addProductToOrder = (product: Product) => {
     addProduct({
-      id: product.id,
+      id: String(product.id),
       name: product.name,
       price: product.price,
       qty: 1,
@@ -83,21 +60,23 @@ export default function Products({ products, categories, options }: Props) {
   };
 
   const items = categories
-    .filter((cat) => selectedCat === "" || cat.id === selectedCat)
-    .filter((cat) => productStore.some((p) => p.category_id === cat.id));
+    .filter((cat) => selectedCat === null || cat.id === selectedCat)
+    .filter((cat) => visibleProducts.some((p) => p.category_id === cat.id));
 
   return (
     <>
       <div className="flex flex-col gap-4">
         <div className="flex flex-row gap-2 pl-6 pt-6">
-          {[{ id: "", name: "ทั้งหมด" }, ...categories].map((cat, index) => {
+          {[{ id: null, name: "ทั้งหมด" }, ...categories].map((cat) => {
             return (
-              productStore.some(
-                (p) => p.category_id === cat.id || cat.id === "",
+              visibleProducts.some(
+                (p) => p.category_id === cat.id || cat.id === null,
               ) && (
-                <button onClick={() => setSelectedCat(cat.id)} key={index}>
+                <button
+                  onClick={() => setSelectedCat(cat.id)}
+                  key={cat.id ?? "all"}
+                >
                   <Tag
-                    key={index}
                     label={cat.name}
                     fontSize={16}
                     color={selectedCat === cat.id ? "#6B4E0E" : "#F6D77A"}
@@ -113,21 +92,23 @@ export default function Products({ products, categories, options }: Props) {
         ) : (
           items.map((cat) => (
             <div key={cat.id} className="flex flex-col gap-2 px-6">
-              {productStore.some((p) => p.category_id === cat.id) && (
+              {visibleProducts.some((p) => p.category_id === cat.id) && (
                 <p>{cat.name}</p>
               )}
               <div className="flex flex-row gap-4 flex-wrap">
-                {productStore
+                {visibleProducts
                   .filter((product) => product.category_id === cat.id)
                   .map((product) => {
-                    const filteredType = options?.types?.filter(
+                    const productOptions = options.find(
+                      (option) => option.id === product.option_id,
+                    )?.options;
+                    const filteredType = productOptions?.types.filter(
                       (type) =>
-                        !(product.disabled_type ?? []).includes(type.code),
+                        !product.disabled_type.includes(type.code),
                     );
-                    const filteredOptions =
-                      product.option_id == "1"
-                        ? { ...options, types: filteredType }
-                        : null;
+                    const filteredOptions = productOptions
+                      ? { ...productOptions, types: filteredType ?? [] }
+                      : null;
 
                     return (
                       <button

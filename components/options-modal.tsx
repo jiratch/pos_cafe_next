@@ -1,36 +1,13 @@
 "use client";
 import { useOrderStore } from "@/app/store/orders-store";
 import { useState } from "react";
+import { ProductOptions } from "@/types/product-type";
 
 type Props = {
-  id: string;
+  id: number;
   name: string;
   price: number;
-  options: Options | null;
-};
-
-type Options = {
-  sizes?: Size[];
-  sweetness?: Sweetness[];
-  types?: Types[];
-};
-
-type Size = {
-  code: string;
-  label: string;
-  extraPrice: number;
-};
-
-type Sweetness = {
-  code: string;
-  label: string;
-  extraPrice: number;
-};
-
-type Types = {
-  code: string;
-  label: string;
-  extraPrice: number;
+  options: ProductOptions | null;
 };
 
 export default function OptionModal({

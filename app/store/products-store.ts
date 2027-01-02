@@ -28,7 +28,7 @@ export const useProductStore = create<ProductStore>((set) => ({
       productStore: state.initialProducts.filter(
         (product) =>
           product.name.toLowerCase().includes(search) ||
-          product.category_id === searchTerm ||
+          String(product.category_id) === searchTerm ||
           product.tags?.some((tag) => tag.toLowerCase().includes(search)),
       ),
     }));

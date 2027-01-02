@@ -78,6 +78,7 @@ export function LoginForm({
           <div className="pt-6 flex flex-row items-center justify-center w-full">
             <Image
               src="/assets/matcha-bowl-matsuri.svg"
+              loading="eager"
               alt="Logo"
               width={400}
               height={400}
