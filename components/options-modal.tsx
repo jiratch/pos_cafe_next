@@ -1,6 +1,6 @@
 "use client";
 import { useOrderStore } from "@/app/store/orders-store";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ProductOptions } from "@/types/product-type";
 
 type Props = {
@@ -17,6 +17,16 @@ export default function OptionModal({
   const [selectedSize, setSize] = useState(options?.sizes?.[0]);
   const [selectedSweetness, setSweetness] = useState(options?.sweetness?.[0]);
   const [selectedType, setType] = useState(options?.types?.[0]);
+  const [updatePrice, setUpdatePrice] = useState(price);
+
+  useEffect(() => {
+    const extraPrice =
+      (selectedSize?.extra_price ?? 0) +
+      (selectedSweetness?.extra_price ?? 0) +
+      (selectedType?.extra_price ?? 0);
+
+    setUpdatePrice(price + extraPrice);
+  }, [selectedSize, selectedSweetness, selectedType, price]);
 
   const { addProduct } = useOrderStore();
   return (
@@ -24,7 +34,7 @@ export default function OptionModal({
       <div className="flex flex-col gap-2">
         <div>
           <h3 className="text-lg font-semibold">{name}</h3>
-          <div className="text-[16px]">{price} บาท</div>
+          <div className="text-[16px]">{updatePrice} บาท</div>
         </div>
         <div>
           <div className="text-sm font-semibold">ขนาด</div>
@@ -99,9 +109,9 @@ export default function OptionModal({
                 price,
                 qty: 1,
                 options: {
-                  size: selectedSize?.label ?? "",
-                  sweetness: selectedSweetness?.label ?? "",
-                  type: selectedType?.label ?? "",
+                  sizes: selectedSize ?? null,
+                  sweetness: selectedSweetness ?? null,
+                  types: selectedType ?? null,
                 },
               });
 

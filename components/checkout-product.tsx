@@ -1,18 +1,21 @@
 import { useOrderStore } from "@/app/store/orders-store";
+import {  ProductOptionValue } from "@/types/product-type";
 
 type Product = {
   id: string;
   name: string;
   qty: number;
   price: number;
-  options?: Options | null;
+  options?:  Options| null;
 };
 
+
 type Options = {
-  size: string;
-  sweetness: string;
-  type: string;
+  sizes: ProductOptionValue | null;
+  types: ProductOptionValue | null;
+  sweetness: ProductOptionValue | null;
 };
+
 
 export default function CheckoutProduct({ ...props }: Product) {
   const { id, name, qty, options, price } = props;
@@ -25,7 +28,7 @@ export default function CheckoutProduct({ ...props }: Product) {
         <div className="font-semibold flex flex-row gap-2">{name}</div>
         {options && (
           <div className="text-sm text-gray-500 mt-1">
-            {options.size} · {options.sweetness} · {options.type}
+            {options.sizes?.label} · {options.sweetness?.label} · {options.types?.label}
           </div>
         )}
 

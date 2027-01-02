@@ -18,19 +18,25 @@ type Product = {
   options?: Options | null;
 };
 
+export interface ProductOptionValue {
+  code: string;
+  label: string;
+  extra_price: number;
+}
+
 type Options = {
-  size: string;
-  sweetness: string;
-  type: string;
+  sizes: ProductOptionValue | null;
+  types: ProductOptionValue | null;
+  sweetness: ProductOptionValue | null;
 };
 
 function isSameProduct(a: Product, b: Product) {
   return (
     a.id === b.id &&
     a.name === b.name &&
-    a.options?.size === b.options?.size &&
-    a.options?.sweetness === b.options?.sweetness &&
-    a.options?.type === b.options?.type
+    a.options?.sizes?.code === b.options?.sizes?.code &&
+    a.options?.sweetness?.code === b.options?.sweetness?.code &&
+    a.options?.types?.code === b.options?.types?.code
   );
 }
 
@@ -43,6 +49,13 @@ export const useOrderStore = create<OrderStore>((set) => ({
   totalPrice: 0,
   addProduct: (newProduct) =>
     set((state) => {
+      const extraPrice =
+        (newProduct.options?.sizes?.extra_price ?? 0) +
+        (newProduct.options?.sweetness?.extra_price ?? 0) +
+        (newProduct.options?.types?.extra_price ?? 0);
+
+      const addedPrice = (newProduct.price + extraPrice) * newProduct.qty;
+
       let matched = false;
       const products = state.products.map((product) => {
         if (isSameProduct(product, newProduct)) {
@@ -50,18 +63,22 @@ export const useOrderStore = create<OrderStore>((set) => ({
           return {
             ...product,
             qty: product.qty + newProduct.qty,
-            price: product.price + newProduct.price,
+            price: product.price + addedPrice,
           };
         }
         return product;
       });
-      const newProducts = matched ? products : [...products, newProduct];
-      const totalPrice = newProducts.reduce(
-        (total, product) => total + product.price,
-        0,
-      );
+      const newProducts = matched
+        ? products
+        : [...products, { ...newProduct, price: addedPrice }];
 
-      return { products: newProducts, totalPrice };
+      return {
+        products: newProducts,
+        totalPrice: newProducts.reduce(
+          (total, product) => total + product.price,
+          0,
+        ),
+      };
     }),
 
   increaseProductQty: (productId) =>
